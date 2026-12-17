@@ -7,16 +7,14 @@ import (
 
 const port = ":8080"
 
-
-//Startpunkt för program anropas och när return avslutas program.
-func main(){
-	//Deklarerar var härledd ifrån höger -> 
+// Startpunkt för program anropas och när return avslutas program.
+func main() {
+	//Deklarerar var härledd ifrån höger ->
 	//Skapar en router, url mönster till funktioner.
-	mux :=  http.NewServeMux()
+	mux := http.NewServeMux()
 
 	//Registrerar en rad i router-tabellen, när GET anrop till /api/health "anropa" health
-	mux.HandleFunc("GET /api/health", health )
-
+	mux.HandleFunc("GET /api/health", health)
 
 	//Här öppnar vi port 8080 för att ta emot förfrågningar, anropar mux routern ^
 	err := http.ListenAndServe(port, mux)
@@ -29,11 +27,11 @@ func main(){
 	}
 }
 
-//"Controller" routern anropar den med två arg när någon gör anrop.
+// "Controller" routern anropar den med två arg när någon gör anrop.
 // w: är kanalen tbx till klienten "svaret"
-// r : en referens till Requesten som inkomm  
-func health( w http.ResponseWriter, r *http.Request) {
-	//Går att sätta typ på response, behöver en type .. struct då 
+// r : en referens till Requesten som inkomm
+func health(w http.ResponseWriter, r *http.Request) {
+	//Går att sätta typ på response, behöver en type .. struct då
 	//w.Header().Set("Content-Type", "application/json")
 
 	//header
@@ -42,15 +40,8 @@ func health( w http.ResponseWriter, r *http.Request) {
 	//Status, Ok 200
 	w.WriteHeader(http.StatusOK)
 
-
-
 	//w.Write tar endast emot typen []byte, sträng konverteras här
 	w.Write([]byte("Servern är igång och lyssnar"))
 	// w.Write returnerar även potentiell error, kan skriva _ , err := w.Write([]byte("Servern..."))
 	// kallas blank identifier
 }
-
-
-
-
-

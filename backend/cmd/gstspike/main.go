@@ -12,7 +12,6 @@ func main() {
 	//Debug
 	fmt.Println("inne i main")
 
-
 	//Context är en Go mekanism för att avbryta saker som väntar ? återkomm till detta
 	ctx := context.Background()
 
@@ -48,9 +47,8 @@ func main() {
 	//Här håller vi main funktionen i liv i 5 sekunder, vi pausar kod exekveraren och håller den på denna rad.
 	//time.Sleep(5* time.Second)
 
-
 	//Här håller vi koll på bussens meddelande och när det kommer så kör vi loopen .
-	//Vi har just nu bara EOS och error typ på msg, antar att det finns fler? 
+	//Vi har just nu bara EOS och error typ på msg, antar att det finns fler?
 	for msg := range pipeline.GetBus().Messages(ctx) {
 		switch msg.Type() {
 		case gst.MessageEOS:
