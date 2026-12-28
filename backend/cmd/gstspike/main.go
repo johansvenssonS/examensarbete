@@ -3,27 +3,38 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/go-gst/go-gst/pkg/gst"
+	"github.com/johansvenssonS/examensarbete/backend/internal/config"
 )
 
 // Funktion för att testa gst
 func main() {
-	//Debug
-	fmt.Println("inne i main")
+	cfg, err := config.Load()
 
-	//Context är en Go mekanism för att avbryta saker som väntar ? återkomm till detta
+	if err != nil {
+		fmt.Println("Ogiltig konfiguaration:", err)
+		os.Exit(1)
+	}
+
+		gst.Init()
+
+	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=gstspike-test.jpg"
+	res, err := gst.ParseLaunch(videoSpecs)
+
+	if err != nil {
+		fmt.Println("något gick fel", err)
+		return
+	}
+
 	ctx := context.Background()
 
-	//Initiera gStreamer biblioteket
-	gst.Init()
 
-	//Skapa pipelinen, Skapar element videotestsrc, autovideosink och kopplar ihop dom ? Här har vi en pipeline men inget händer, tillstånd = NULL
-	// ParseLaunch returnerar element, error(potenitellt)
-	// num-buffers definerar max antal bilder som vi skickar, här skickar vi 150 och med 30fps blir det 5 sekunder
-	res, err := gst.ParseLaunch("videotestsrc num-buffers=150 ! autovideosink ")
 
-	//errorhantering
+	
+	//res, err := gst.ParseLaunch("rtspsrc location=rtsp://<ip-adress>:8080/h264_ulaw.sdp protocols=tcp latency=200  ! decodebin ! clockoverlay ! videoconvert  ! jpegenc snapshot=true  ! filesink location=snapshot1-test.jpg")
+
 	if err != nil {
 		fmt.Println("Något gick fel", err)
 		return
@@ -67,4 +78,13 @@ func main() {
 
 	//Här sätter vi State till null och avlustar pipelinen, stänger fönstret, frigör minnet/trådarna
 	//pipeline.SetState(gst.StateNull)
+}
+
+func configSetup(cfg config.Config) string {
+	switch cfg.Source {
+	case config.SourceRTSP:
+		return fmt.Sprintf("rtspsrc location=%s protocols=tcp latency=200 ! decodebin", cfg.RTSPURL)
+	default:
+		return "videotestsrc"
+	}
 }
