@@ -7,17 +7,16 @@ import (
 	"os"
 )
 
-//En typ för Källa
+// En typ för Källa
 type Source string
 
-
-//Go variant på ENUMS ? 
+// Go variant på ENUMS ?
 const (
 	SourceTest Source = "test"
 	SourceRTSP Source = "rtsp"
 )
 
-//Stor bokstav på första bokstav styr public/private synlighet utanför package.
+// Stor bokstav på första bokstav styr public/private synlighet utanför package.
 type Config struct {
 	Source  Source
 	RTSPURL string

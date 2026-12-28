@@ -19,7 +19,7 @@ func main() {
 		os.Exit(1)
 	}
 
-		gst.Init()
+	gst.Init()
 
 	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=snapshot3-test.jpg"
 	res, err := gst.ParseLaunch(videoSpecs)
@@ -31,9 +31,6 @@ func main() {
 
 	ctx := context.Background()
 
-
-
-	
 	//res, err := gst.ParseLaunch("rtspsrc location=rtsp://<ip-adress>:8080/h264_ulaw.sdp protocols=tcp latency=200  ! decodebin ! clockoverlay ! videoconvert  ! jpegenc snapshot=true  ! filesink location=snapshot1-test.jpg")
 
 	if err != nil {
@@ -68,7 +65,8 @@ func main() {
 		}
 	}
 }
-//Funktion för att byta config, man skickar in i terminal vid go run vad som ska köras 
+
+// Funktion för att byta config, man skickar in i terminal vid go run vad som ska köras
 func configSetup(cfg config.Config) string {
 	switch cfg.Source {
 	case config.SourceRTSP:
