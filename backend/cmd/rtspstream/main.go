@@ -18,7 +18,7 @@ func main() {
 		os.Exit(1)
 	}
 
-		gst.Init()
+	gst.Init()
 
 	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=rtsp-test.jpg"
 	res, err := gst.ParseLaunch(videoSpecs)
