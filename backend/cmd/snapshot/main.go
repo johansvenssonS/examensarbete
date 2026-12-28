@@ -19,7 +19,8 @@ func main() {
 		os.Exit(1)
 	}
 
-	gst.Init()
+	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=snapshot3-test.jpg"
+	res, err := gst.ParseLaunch(videoSpecs)
 
 	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=snapshot3-test.jpg"
 	res, err := gst.ParseLaunch(videoSpecs)
@@ -65,8 +66,7 @@ func main() {
 		}
 	}
 }
-
-// Funktion för att byta config, man skickar in i terminal vid go run vad som ska köras
+//Funktion för att byta config, man skickar in i terminal vid go run vad som ska köras 
 func configSetup(cfg config.Config) string {
 	switch cfg.Source {
 	case config.SourceRTSP:

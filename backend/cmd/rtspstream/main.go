@@ -30,6 +30,9 @@ func main() {
 
 	ctx := context.Background()
 
+
+
+	
 	//res, err := gst.ParseLaunch("rtspsrc location=rtsp://<ip-adress>:8080/h264_ulaw.sdp protocols=tcp latency=200  ! decodebin ! clockoverlay ! videoconvert  ! jpegenc snapshot=true  ! filesink location=snapshot1-test.jpg")
 
 	if err != nil {
