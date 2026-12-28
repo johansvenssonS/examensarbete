@@ -27,7 +27,14 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 
-	videoSpecs := configSetup(cfg) + " ! decodebin ! watchdog timeout=10000 ! videoconvert !  clockoverlay ! videoconvert ! autovideosink "
+	videoSpecs := configSetup(cfg) + " ! decodebin ! watchdog timeout=10000 ! videoconvert !  clockoverlay ! videoconvert" + 
+	" ! tee name=t"+
+	" t. ! queue ! autovideosink" +
+	" t. ! queue ! progressreport name=analys update-freq=2 ! fakesink"
+	// Lek för svartvitt föntser för att jämföra strömmarna
+	//" t. ! queue ! videoscale ! video/x-raw,width=640,height=360 ! videobalance saturation=0 ! videoconvert ! autovideosink"
+	//video/x-raw,width=640,height=360
+
 	err = pipeline.Run(ctx, videoSpecs)
 
 	if err != nil && !errors.Is(err, context.Canceled) {
