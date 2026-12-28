@@ -44,7 +44,7 @@ func Run(ctx context.Context, description string) error {
 		case gst.MessageStateChanged:
 			if msg.Source().GetName() == pipeline.GetName() {
 				oldState, newState, _ := msg.ParseStateChanged()
-				fmt.Printf("Avsändare: %s", msg.Source().GetName())
+				fmt.Printf("Avsändare: %s ", msg.Source().GetName())
 				fmt.Printf("State: %s -> %s\n", oldState, newState)
 			}
 		}

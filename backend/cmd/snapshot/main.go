@@ -22,8 +22,8 @@ func main() {
 	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=snapshot3-test.jpg"
 	res, err := gst.ParseLaunch(videoSpecs)
 
-	videoSpecs := configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=snapshot3-test.jpg"
-	res, err := gst.ParseLaunch(videoSpecs)
+	videoSpecs = configSetup(cfg) + " ! clockoverlay ! videoconvert ! jpegenc snapshot=true ! filesink location=snapshot3-test.jpg"
+	res, err = gst.ParseLaunch(videoSpecs)
 
 	if err != nil {
 		fmt.Println("något gick fel", err)
