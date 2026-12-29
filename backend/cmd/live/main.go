@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"time"
 
 	"github.com/go-gst/go-gst/pkg/gst"
 	"github.com/johansvenssonS/examensarbete/backend/internal/config"
@@ -35,7 +36,8 @@ func main() {
 	//" t. ! queue ! videoscale ! video/x-raw,width=640,height=360 ! videobalance saturation=0 ! videoconvert ! autovideosink"
 	//video/x-raw,width=640,height=360
 
-	err = pipeline.Run(ctx, videoSpecs)
+	//err = pipeline.Run(ctx, videoSpecs)
+	err = pipeline.RunWithRetry(ctx, videoSpecs, 3*time.Second)
 
 	if err != nil && !errors.Is(err, context.Canceled) {
 		fmt.Println("pipelinen misslyckades: ", err)
@@ -43,6 +45,7 @@ func main() {
 	}
 
 	fmt.Println("Stoppad")
+
 
 }
 
